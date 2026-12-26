@@ -1,0 +1,38 @@
+name: ESP32-CAM compile check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install verified Arduino CLI 1.6.1
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error             https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_64bit.tar.gz             -o "$RUNNER_TEMP/arduino-cli.tar.gz"
+          echo "dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4  $RUNNER_TEMP/arduino-cli.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/arduino-bin"
+          tar -xzf "$RUNNER_TEMP/arduino-cli.tar.gz" -C "$RUNNER_TEMP/arduino-bin" arduino-cli
+          echo "$RUNNER_TEMP/arduino-bin" >> "$GITHUB_PATH"
+      - name: Install Arduino-ESP32 3.3.13
+        run: |
+          index=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$index"
+          arduino-cli core install esp32:esp32@3.3.13 --additional-urls "$index"
+      - name: Compile without any real Wi-Fi credentials
+        run: |
+          mkdir -p "$RUNNER_TEMP/BirdCam"
+          cp BirdCam.ino "$RUNNER_TEMP/BirdCam/"
+          arduino-cli compile --fqbn esp32:esp32:esp32cam "$RUNNER_TEMP/BirdCam"
+          arduino-cli compile --fqbn esp32:esp32:esp32cam --build-property compiler.cpp.extra_flags=-DBIRDCAM_ENABLE_PIR=1 "$RUNNER_TEMP/BirdCam"

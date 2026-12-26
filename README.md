@@ -78,3 +78,7 @@ BirdCam ist ein DIY-Vogelhaus-Kameraprojekt mit ESP32-CAM und OV3660. Der neue Ã
 ## License
 
 MIT for this repository's original code. Espressif's board core and libraries use their own licenses.
+
+## Development tracking
+
+See [ROADMAP.md](ROADMAP.md) for milestones and [GitHub Actions](https://github.com/SaschaSch1984/nest84-birdcam/actions) for automated checks. The workflow compiles the preview against Arduino-ESP32 3.3.13 without real credentials; real-camera validation remains separate.
