@@ -4,7 +4,7 @@
 - [x] Optional PIR motion counter; no automatic recording.
 
 ## Next validation milestone
-- [ ] Compile on AI Thinker with Arduino-ESP32 3.x and record the exact core version.
+- [x] Compile on AI Thinker using Arduino CLI 1.6.1 and Arduino-ESP32 3.3.13 (default and PIR variants).
 - [ ] Flash and test an OV3660 on the real board (sensor PID, power, orientation and JPEG stability).
 - [ ] Verify password-required startup and optional 3.3 V PIR input using safe wiring.
 

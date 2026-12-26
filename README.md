@@ -2,7 +2,7 @@
 
 **A low-cost, local-first camera for observing a birdhouse using ESP32-CAM.**
 
-This is a new public firmware preview inspired by the established NEST84 hobby project. An earlier private prototype recognized the OV3660 and successfully returned a JPEG; the public sketch is a clean new implementation, not that exact previously tested firmware. It has not yet been compiled against the ESP32 Arduino core or flashed to real hardware. Feedback and reproducible hardware reports are welcome.
+This is a new public firmware preview inspired by the established NEST84 hobby project. An earlier private prototype recognized the OV3660 and successfully returned a JPEG; the public sketch is a clean new implementation, not that exact previously tested firmware. The public sketch now compiles successfully in GitHub Actions with Arduino CLI 1.6.1 and Arduino-ESP32 3.3.13 for AI Thinker ESP32-CAM (both the default and optional PIR variants). It has not yet been flashed to real hardware. Feedback and reproducible hardware reports are welcome.
 
 ## What this preview includes
 
@@ -49,9 +49,9 @@ Compile/flash with the programmer. After upload, release boot mode if applicable
 
 The HTTP traffic is not individually encrypted by TLS. Only connect trusted clients to the isolated password-protected AP. Do not bridge, forward ports, or expose the device publicly. The AP password is the access boundary; anyone with it can access the camera. Aim the camera only at the birdhouse, not neighboring property or people. No flash LED is activated.
 
-## Test checklist (not yet run on the public sketch)
+## Test checklist (compile check passed; hardware testing pending)
 
-- [ ] Compile using the selected ESP32 core and AI Thinker board.
+- [x] Compile using Arduino-ESP32 3.3.13 and AI Thinker board in GitHub Actions; both PIR configurations.
 - [ ] Boot with OV3660; verify sensor PID and serial output.
 - [ ] Join a uniquely protected AP and open the local page.
 - [ ] Capture several JPEGs; verify correct orientation and rate limit.
